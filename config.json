@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "name": "Patch Replay",
+    "title": [
+      "0 为什么消失了？",
+      "Where did the zero go?"
+    ],
+    "lead": [
+      "两次合入的开源贡献，一组边界条件。播放英文短片或改动输入，观察零值、缺失值与备用耗时。",
+      "Two merged contributions, one edge case. Play a short film and test how zero, missing data and fallback latency differ."
+    ],
+    "hint": [
+      "仅复现零值和缺失值的判断。计数为非负整数，耗时为非负毫秒，null 表示缺失。对照代码为独立教学实现。",
+      "Use nonnegative integer counts and nonnegative durations in ms. Null represents missing data. The comparison uses a small independent model."
+    ],
+    "slug": "patch-replay"
+  },
+  "labels": [
+    [
+      "真实零值",
+      "Zero"
+    ],
+    [
+      "缺少字段",
+      "Missing"
+    ],
+    [
+      "正数",
+      "Positive"
+    ]
+  ]
+}

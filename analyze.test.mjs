@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {analyze} from './analyze.mjs';
+const sample=(i=1)=>JSON.parse(fs.readFileSync(new URL('./examples/'+i+'.json',import.meta.url)));
+test('output zero',()=>assert.equal(analyze(sample()).after.count,'0 out'));
+test('zero duration',()=>assert.equal(analyze(sample()).after.ms,0));
+test('missing',()=>assert.deepEqual(analyze(sample(2)).after,{count:null,ms:99}));
+test('ordinary counts',()=>assert.deepEqual(analyze(sample(3)).changed,[]));
+test('no fallback',()=>assert.equal(analyze({output:5}).after.ms,null));
+test('reject bad metrics',()=>{for(const duration of [true,Infinity,-1,'0'])assert.throws(()=>analyze({duration}))});
